@@ -18,6 +18,10 @@ FINAL = os.path.join(DESTINO, "video.mp4")
 
 
 def main():
+    if sys.argv[1:] == ["--checar"]:
+        print("yt-dlp", yt_dlp.version.__version__)
+        return 0
+
     achado = re.search(r"https?://\S+", " ".join(sys.argv[1:]))
     if not achado:
         print("ERRO: nenhum link recebido.")

@@ -1,0 +1,32 @@
+name: Assinar atalhos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - baixar-videos/gerar_atalhos.py
+      - .github/workflows/assinar-atalhos.yml
+permissions:
+  contents: read
+jobs:
+  assinar:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 baixar-videos/gerar_atalhos.py sem-assinatura
+      - name: Assinar
+        run: |
+          sw_vers
+          mkdir assinados
+          for n in BaixarVideo SalvarVideo; do
+            plutil -lint "sem-assinatura/$n.shortcut"
+            shortcuts sign --mode anyone --input "sem-assinatura/$n.shortcut" --output "assinados/$n.shortcut"
+            test "$(head -c 4 "assinados/$n.shortcut")" = AEA1
+          done
+          ls -l assinados
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atalhos-assinados
+          path: assinados
+          if-no-files-found: error
