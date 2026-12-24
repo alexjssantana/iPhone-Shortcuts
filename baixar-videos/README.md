@@ -5,12 +5,19 @@
 ## Preparação
 
 1. Instale o **a-Shell** (não o mini) pela App Store.
-2. No a-Shell: `pip install -U "yt-dlp[curl-cffi]"`. Se falhar: `pip install --no-deps -U yt-dlp`.
-3. Copie `baixar.py` para a pasta do a-Shell no app Arquivos.
+2. Abra o a-Shell e cole:
+
+   ```
+   curl -L https://raw.githubusercontent.com/alexjssantana/iPhone-Shortcuts/main/baixar-videos/instalar.sh -o i.sh && sh i.sh
+   ```
+
+   No final deve aparecer "TUDO CERTO". Rode de novo para atualizar.
+
+Depois, monte os dois atalhos abaixo ou, se tiver um Mac, gere os dois prontos (veja o final).
 
 ## Atalho 1: `SalvarVideo` (o nome precisa ser exatamente este)
 
-1. **Get File** (a-Shell), arquivo `video.mp4`
+1. **Get File** (a-Shell), arquivo `video.mp4`. Se aparecer a opção de copiar o arquivo (*copy file*), desative: ela pode travar com vídeos grandes.
 2. **Salvar no Álbum de Fotos**
 3. **Mostrar Notificação**: "Vídeo salvo"
 
@@ -23,3 +30,17 @@
 ## Conteúdo que exige login
 
 Coloque um `cookies.txt` (formato Netscape) ao lado de `baixar.py`. Ele equivale à sua senha: nunca o compartilhe nem o envie para o repositório.
+
+## Opcional: gerar os atalhos em um Mac
+
+A Apple só assina atalhos em um Mac com o iCloud conectado. No Terminal, dentro desta pasta:
+
+```
+python3 gerar_atalhos.py sem-assinatura
+mkdir -p assinados
+for n in SalvarVideo BaixarVideo; do
+  shortcuts sign --mode anyone --input "sem-assinatura/$n.shortcut" --output "assinados/$n.shortcut"
+done
+```
+
+Envie os dois arquivos de `assinados` para o iPhone por AirDrop e toque em **Adicionar Atalho**. Este caminho ainda não foi testado.
