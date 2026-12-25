@@ -1,4 +1,4 @@
-"""Baixa um video com yt-dlp no a-Shell (iPhone) e chama o atalho que salva em Fotos.
+"""Baixa um video com yt-dlp no a-Shell (iPhone) e reabre o atalho para salvar em Fotos.
 
 Uso: python3 baixar.py "LINK"
 """
@@ -10,7 +10,8 @@ import sys
 import yt_dlp
 from yt_dlp.utils import DownloadError, MaxDownloadsReached
 
-ATALHO_SALVAR = "shortcuts://run-shortcut?name=SalvarVideo"
+# Sem link na entrada, o atalho BaixarVideo salva em Fotos o video ja baixado
+ATALHO_SALVAR = "shortcuts://run-shortcut?name=BaixarVideo&input=text&text=salvar"
 DOCUMENTOS = os.path.dirname(os.path.abspath(__file__))
 # Pasta que as acoes do a-Shell no app Atalhos usam por padrao
 DESTINO = os.environ.get("SHORTCUTS") or DOCUMENTOS

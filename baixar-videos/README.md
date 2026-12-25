@@ -1,6 +1,6 @@
 # Atalho do iPhone para baixar vídeos
 
-`baixar.py` roda no app a-Shell, baixa o vídeo com yt-dlp em MP4 (H.264 até 1080p, quando disponível) e abre o atalho `SalvarVideo`, que o salva em Fotos.
+`baixar.py` roda no app a-Shell, baixa o vídeo com yt-dlp em MP4 (H.264 até 1080p, quando disponível) e reabre o atalho, que o salva em Fotos.
 
 ## Preparação
 
@@ -13,34 +13,35 @@
 
    No final deve aparecer "TUDO CERTO". Rode de novo para atualizar.
 
-Depois, monte os dois atalhos abaixo ou, se tiver um Mac, gere os dois prontos (veja o final).
+Depois, monte o atalho abaixo ou, se tiver um Mac, gere-o pronto (veja o final).
 
-## Atalho 1: `SalvarVideo` (o nome precisa ser exatamente este)
+## O atalho: `BaixarVideo` (o nome precisa ser exatamente este)
 
-1. **Get File** (a-Shell), arquivo `video.mp4`. Se aparecer a opção de copiar o arquivo (*copy file*), desative: ela pode travar com vídeos grandes.
-2. **Salvar no Álbum de Fotos**
-3. **Mostrar Notificação**: "Vídeo salvo"
+Nos detalhes, ative **Mostrar na Folha de Compartilhamento** e aceite URLs e Texto. Sem entrada: obter a Área de Transferência.
 
-## Atalho 2: `Baixar Vídeo`
+1. **Obter URLs da Entrada**, com a Entrada do Atalho
+2. **Obter Item da Lista**: primeiro item de URLs
+3. **Se** Item da Lista **tem algum valor**
+   - **Execute Command** (a-Shell), abrindo o app: `python3 ~/Documents/baixar.py "[Item da Lista]"`
+4. **Senão**
+   - **Get File** (a-Shell): `video.mp4`, com a cópia do arquivo (*copy file*) desativada
+   - **Salvar no Álbum de Fotos**
+5. **Fim do Se**
 
-1. Nos detalhes, ative **Mostrar na Folha de Compartilhamento** e aceite URLs e Texto. Sem entrada: obter a Área de Transferência.
-2. **Obter URLs da Entrada**, com a Entrada do Atalho
-3. **Execute Command** (a-Shell), com a opção de abrir o app ativada: `python3 ~/Documents/baixar.py "[URLs]"`
+O atalho não espera o a-Shell terminar. Por isso o `baixar.py` o reabre sem link no fim do download, e ele cai no "Senão", que salva o vídeo.
 
 ## Conteúdo que exige login
 
 Coloque um `cookies.txt` (formato Netscape) ao lado de `baixar.py`. Ele equivale à sua senha: nunca o compartilhe nem o envie para o repositório.
 
-## Opcional: gerar os atalhos em um Mac
+## Opcional: gerar o atalho em um Mac
 
 A Apple só assina atalhos em um Mac com o iCloud conectado. No Terminal, dentro desta pasta:
 
 ```
-python3 gerar_atalhos.py sem-assinatura
+python3 gerar_atalho.py sem-assinatura
 mkdir -p assinados
-for n in SalvarVideo BaixarVideo; do
-  shortcuts sign --mode anyone --input "sem-assinatura/$n.shortcut" --output "assinados/$n.shortcut"
-done
+shortcuts sign --mode anyone --input sem-assinatura/BaixarVideo.shortcut --output assinados/BaixarVideo.shortcut
 ```
 
-Envie os dois arquivos de `assinados` para o iPhone por AirDrop e toque em **Adicionar Atalho**. Este caminho ainda não foi testado.
+Envie o arquivo de `assinados` para o iPhone por AirDrop e toque em **Adicionar Atalho**. Este caminho ainda não foi testado.
