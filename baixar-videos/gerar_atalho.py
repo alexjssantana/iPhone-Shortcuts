@@ -62,9 +62,10 @@ ACOES = [
          openWindow="open", keepGoing=False, ShowWhenRun=False),
     # Senao
     acao("is.workflow.actions.conditional", GroupingIdentifier=SE, WFControlFlowMode=1),
-    # copyFile=False: copiar para a memoria trava com videos grandes
+    # copyFile=True: sem a copia, o Get File falha no iOS 27.2 (holzschu/a-shell#1138).
+    # Em troca, videos muito grandes (relato com 2 GB) podem estourar o tempo.
     acao(A_SHELL + "GetFileIntent", UUID=ARQUIVO, fileName="video.mp4",
-         errorIfNotFound=True, copyFile=False, ShowWhenRun=False),
+         errorIfNotFound=True, copyFile=True, ShowWhenRun=False),
     acao("is.workflow.actions.savetocameraroll", WFInput=anexo(saida(ARQUIVO, "File"))),
     acao("is.workflow.actions.conditional", GroupingIdentifier=SE, WFControlFlowMode=2),
 ]

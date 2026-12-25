@@ -25,7 +25,7 @@ Nos detalhes, ative **Mostrar na Folha de Compartilhamento** e aceite URLs e Tex
 3. **Se** Item da Lista **tem algum valor**
    - **Execute Command** (a-Shell), abrindo o app: `python3 ~/Documents/baixar.py "[Item da Lista]"`
 4. **Senão**
-   - **Get File** (a-Shell): `video.mp4`, com a cópia do arquivo (*copy file*) desativada
+   - **Get File** (a-Shell): `video.mp4`, com a opção *as a copy* **ativada** (sem ela, [falha no iOS 27.2](https://github.com/holzschu/a-shell/issues/1138); com ela, vídeos perto de 2 GB podem não salvar)
    - **Salvar no Álbum de Fotos**
 5. **Fim do Se**
 
