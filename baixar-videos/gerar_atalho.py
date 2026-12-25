@@ -1,11 +1,18 @@
-"""Gera o atalho BaixarVideo (ainda sem assinatura). Uso: python3 gerar_atalho.py PASTA
+"""Gera e assina o atalho BaixarVideo. Uso: python3 gerar_atalho.py
+
+O iOS so importa atalhos assinados pela Apple. A assinatura e feita pelo servico
+gratuito Shortcuty, que recebe uma copia do atalho: nao coloque senhas nele.
 
 Com link na entrada, manda o a-Shell baixar. Sem link (quando o baixar.py reabre
 o atalho no fim do download), salva o video em Fotos.
 """
+import json
 import plistlib
-import sys
+import urllib.request
 from pathlib import Path
+
+NOME = "BaixarVideo"
+ASSINADOR = "https://sign.shortcuty.app/sign"
 
 A_SHELL = "AsheKube.app.a-Shell."
 MARCA = "\ufffc"  # posicao da variavel dentro do texto
@@ -81,8 +88,20 @@ ATALHO = {
         "Name": "WFWorkflowNoInputBehaviorGetClipboard", "Parameters": {}},
 }
 
+
+def assinar(conteudo):
+    corpo = json.dumps({"shortcutName": NOME, "shortcut": plistlib.dumps(conteudo).decode()})
+    pedido = urllib.request.Request(
+        ASSINADOR, corpo.encode(),
+        {"Content-Type": "application/json", "User-Agent": "curl"})
+    with urllib.request.urlopen(pedido, timeout=120) as resposta:
+        assinado = resposta.read()
+    if not assinado.startswith(b"AEA1"):
+        raise SystemExit("O servico nao devolveu um atalho assinado.")
+    return assinado
+
+
 if __name__ == "__main__":
-    pasta = Path(sys.argv[1])
-    pasta.mkdir(parents=True, exist_ok=True)
-    with open(pasta / "BaixarVideo.shortcut", "wb") as f:
-        plistlib.dump(ATALHO, f, fmt=plistlib.FMT_BINARY)
+    destino = Path(__file__).with_name(NOME + ".shortcut")
+    destino.write_bytes(assinar(ATALHO))
+    print("Criado:", destino)

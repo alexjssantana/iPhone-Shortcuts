@@ -9,7 +9,8 @@ curl -fsSL "$BASE/baixar.py" -o "$HOME/Documents/baixar.py"
 
 echo "3/3 Conferindo..."
 if python3 "$HOME/Documents/baixar.py" --checar; then
-  echo "TUDO CERTO. Agora crie o atalho BaixarVideo."
+  echo "TUDO CERTO. Abrindo o atalho: baixe o arquivo, toque nele e em Adicionar Atalho."
+  open "$BASE/BaixarVideo.shortcut"
 else
   echo "ALGO FALHOU. Veja as mensagens acima."
 fi

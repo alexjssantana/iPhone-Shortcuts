@@ -12,10 +12,11 @@
    ```
 
    No final deve aparecer "TUDO CERTO". Rode de novo para atualizar.
+3. O Safari abre e baixa o [BaixarVideo.shortcut](https://raw.githubusercontent.com/alexjssantana/iPhone-Shortcuts/main/baixar-videos/BaixarVideo.shortcut). Toque no arquivo baixado e em **Adicionar Atalho**. Não mude o nome `BaixarVideo`.
 
-Depois, monte o atalho abaixo ou, se tiver um Mac, gere-o pronto (veja o final).
+## Como o atalho funciona (ou como montar à mão)
 
-## O atalho: `BaixarVideo` (o nome precisa ser exatamente este)
+O nome precisa ser exatamente `BaixarVideo`.
 
 Nos detalhes, ative **Mostrar na Folha de Compartilhamento** e aceite URLs e Texto. Sem entrada: obter a Área de Transferência.
 
@@ -34,14 +35,6 @@ O atalho não espera o a-Shell terminar. Por isso o `baixar.py` o reabre sem lin
 
 Coloque um `cookies.txt` (formato Netscape) ao lado de `baixar.py`. Ele equivale à sua senha: nunca o compartilhe nem o envie para o repositório.
 
-## Opcional: gerar o atalho em um Mac
+## Alterar o atalho
 
-A Apple só assina atalhos em um Mac com o iCloud conectado. No Terminal, dentro desta pasta:
-
-```
-python3 gerar_atalho.py sem-assinatura
-mkdir -p assinados
-shortcuts sign --mode anyone --input sem-assinatura/BaixarVideo.shortcut --output assinados/BaixarVideo.shortcut
-```
-
-Envie o arquivo de `assinados` para o iPhone por AirDrop e toque em **Adicionar Atalho**. Este caminho ainda não foi testado.
+Edite `gerar_atalho.py` e rode `python3 gerar_atalho.py`, em qualquer computador. Ele recria o `BaixarVideo.shortcut` já assinado pelo [Shortcuty](https://sign.shortcuty.app/), um serviço gratuito de terceiros que recebe uma cópia do atalho. Não coloque senhas nele.
