@@ -8,7 +8,7 @@ o atalho no fim do download), salva o video em Fotos.
 """
 import json
 import plistlib
-import urllib.request
+import subprocess
 from pathlib import Path
 
 NOME = "BaixarVideo"
@@ -91,11 +91,11 @@ ATALHO = {
 
 def assinar(conteudo):
     corpo = json.dumps({"shortcutName": NOME, "shortcut": plistlib.dumps(conteudo).decode()})
-    pedido = urllib.request.Request(
-        ASSINADOR, corpo.encode(),
-        {"Content-Type": "application/json", "User-Agent": "curl"})
-    with urllib.request.urlopen(pedido, timeout=120) as resposta:
-        assinado = resposta.read()
+    # O servico recusa o urllib do Python, mas aceita o curl
+    assinado = subprocess.run(
+        ["curl", "-fsS", "-m", "120", "-H", "Content-Type: application/json",
+         "--data-binary", "@-", ASSINADOR],
+        input=corpo.encode(), stdout=subprocess.PIPE, check=True).stdout
     if not assinado.startswith(b"AEA1"):
         raise SystemExit("O servico nao devolveu um atalho assinado.")
     return assinado
